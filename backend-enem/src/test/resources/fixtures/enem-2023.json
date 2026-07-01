@@ -1,0 +1,33 @@
+{
+  "year": 2023,
+  "fetchedAt": "2026-06-29T00:00:00Z",
+  "exam": { "title": "ENEM 2023", "disciplines": [], "languages": [] },
+  "questions": [
+    {
+      "title": "Questão 1", "index": 1, "discipline": "linguagens", "language": "ingles",
+      "year": 2023, "context": "ctx-en", "files": ["https://cdn/1.png"],
+      "correctAlternative": "A", "alternativesIntroduction": null,
+      "alternatives": [
+        {"letter": "A", "text": "a", "file": null, "isCorrect": true},
+        {"letter": "B", "text": "b", "file": null, "isCorrect": false}
+      ]
+    },
+    {
+      "title": "Questão 1", "index": 1, "discipline": "linguagens", "language": "espanhol",
+      "year": 2023, "context": "ctx-es", "files": [],
+      "correctAlternative": "B", "alternativesIntroduction": null,
+      "alternatives": [
+        {"letter": "A", "text": "a", "file": null, "isCorrect": false},
+        {"letter": "B", "text": "b", "file": null, "isCorrect": true}
+      ]
+    },
+    {
+      "title": "Questão 6", "index": 6, "discipline": "matematica", "language": null,
+      "year": 2023, "context": "ctx-math", "files": [],
+      "correctAlternative": "C", "alternativesIntroduction": null,
+      "alternatives": [
+        {"letter": "C", "text": "c", "file": null, "isCorrect": true}
+      ]
+    }
+  ]
+}

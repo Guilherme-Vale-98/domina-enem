@@ -1,0 +1,11 @@
+# Template for local DB credentials. Copy this file to
+# `application-local.properties` (same folder) and fill in your real values.
+# That file is gitignored, so your real name/password are never committed.
+#
+# application.properties imports it automatically via:
+#   spring.config.import=optional:application-local.properties
+
+spring.datasource.username=seu_usuario
+spring.datasource.password=sua_senha
+
+# spring.datasource.url=jdbc:postgresql://localhost:5432/databaseName
