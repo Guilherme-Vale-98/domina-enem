@@ -1,3 +1,148 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(oklch(0.977 0.007 248), oklch(0.17 0.012 248));
+  --surface: light-dark(oklch(1 0 0), oklch(0.22 0.014 248));
+  --border: light-dark(oklch(0.92 0.016 245), oklch(0.32 0.016 248));
+  --border-strong: light-dark(oklch(0.64 0.02 248), oklch(0.49 0.02 248));
+
+  --ink: light-dark(oklch(0.292 0.035 252), oklch(0.94 0.008 248));
+  --ink-muted: light-dark(oklch(0.52 0.032 248), oklch(0.71 0.018 248));
+  --ink-faint: light-dark(oklch(0.55 0.033 248), oklch(0.6 0.02 248));
+
+  --primary: light-dark(oklch(0.426 0.084 248), oklch(0.72 0.105 248));
+  --primary-hover: light-dark(oklch(0.37 0.078 248), oklch(0.78 0.095 248));
+  --primary-active: light-dark(oklch(0.33 0.07 248), oklch(0.66 0.1 248));
+  --on-primary: light-dark(oklch(1 0 0), oklch(0.16 0.02 248));
+  --primary-wash: light-dark(oklch(0.95 0.025 248), oklch(0.26 0.04 248));
+
+  --secondary: light-dark(oklch(0.5 0.088 251), oklch(0.66 0.09 251));
+
+  --focus: light-dark(oklch(0.6 0.12 248), oklch(0.72 0.105 248));
+
+  --danger: light-dark(oklch(0.56 0.13 23), oklch(0.68 0.15 23));
+  --danger-ink: light-dark(oklch(0.52 0.145 23), oklch(0.72 0.14 23));
+  --danger-wash: light-dark(oklch(0.96 0.018 23), oklch(0.27 0.05 23));
+
+  --success: light-dark(oklch(0.55 0.12 162), oklch(0.72 0.11 162));
+  --success-ink: light-dark(oklch(0.52 0.1 162), oklch(0.72 0.11 162));
+  --success-wash: light-dark(oklch(0.96 0.03 162), oklch(0.27 0.045 162));
+
+  --warning: light-dark(oklch(0.853 0.134 87), oklch(0.8 0.13 87));
+  --warning-ink: light-dark(oklch(0.52 0.104 87), oklch(0.8 0.13 87));
+  --warning-wash: light-dark(oklch(0.965 0.03 87), oklch(0.28 0.05 87));
+  --on-warning: light-dark(oklch(0.292 0.035 252), oklch(0.16 0.02 248));
+
+  --body-weight: 400;
+  --body-tracking: 0em;
+  --body-leading: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --body-weight: 350;
+    --body-tracking: 0.01em;
+    --body-leading: 1.65;
+  }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --body-weight: 350;
+  --body-tracking: 0.01em;
+  --body-leading: 1.65;
+}
+
+@theme inline {
+  --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-on-primary: var(--on-primary);
+  --color-primary-wash: var(--primary-wash);
+  --color-secondary: var(--secondary);
+  --color-focus: var(--focus);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-wash: var(--danger-wash);
+  --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
+  --color-success-wash: var(--success-wash);
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-warning-wash: var(--warning-wash);
+  --color-on-warning: var(--on-warning);
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-weight: var(--body-weight);
+    line-height: var(--body-leading);
+    letter-spacing: var(--body-tracking);
+    font-kerning: normal;
+    font-optical-sizing: auto;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.011em;
+    line-height: 1.2;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--primary-wash);
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -7,6 +7,8 @@ import {
 import express from 'express';
 import { join } from 'node:path';
 
+process.env['NG_ALLOWED_HOSTS'] ??= 'localhost';
+
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
