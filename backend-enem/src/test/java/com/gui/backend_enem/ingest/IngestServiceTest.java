@@ -3,6 +3,7 @@ package com.gui.backend_enem.ingest;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.gui.backend_enem.TestcontainersConfiguration;
+import com.gui.backend_enem.domain.Question;
 import com.gui.backend_enem.repository.QuestionRepository;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
@@ -63,5 +64,19 @@ class IngestServiceTest {
             .findFirst().orElseThrow());
     assertThat(en).isPresent();
     assertThat(en.get().getContext()).isEqualTo("ctx-en");
+  }
+
+  @Test
+  void overlayFillsGapsToReachTheYearsExpectedDistinctPositionCount() {
+    Snapshot snapshot = store.read(Path.of("src/test/resources/fixtures/enem-archive-completeness.json"));
+    ingest.ingestSnapshot(snapshot);
+    ingest.ingestOverlay(Path.of("src/test/resources/fixtures/overlay-archive-completeness.json"));
+
+    long distinctPositions = questions.findByYear((short) 2099).stream()
+        .map(Question::getQuestionIndex)
+        .distinct()
+        .count();
+
+    assertThat(distinctPositions).isEqualTo(4);
   }
 }

@@ -8,8 +8,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "discipline")
-public class Discipline {
+@Table(name = "area")
+public class Area {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,9 +21,9 @@ public class Discipline {
   @Column(nullable = false)
   private String label;
 
-  protected Discipline() {}
+  protected Area() {}
 
-  public Discipline(String value, String label) {
+  public Area(String value, String label) {
     this.value = value;
     this.label = label;
   }

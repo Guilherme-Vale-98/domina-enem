@@ -1,0 +1,31 @@
+{
+  "areas": [
+    {
+      "value": "linguagens",
+      "label": "Linguagens, Códigos e suas Tecnologias",
+      "competencias": [
+        {
+          "number": 1,
+          "description": "Aplicar as tecnologias da comunicação e da informação.",
+          "habilidades": [
+            { "number": 1, "description": "Identificar as diferentes linguagens e seus recursos expressivos." },
+            { "number": 2, "description": "Recorrer aos conhecimentos sobre as linguagens." }
+          ]
+        }
+      ]
+    },
+    {
+      "value": "matematica",
+      "label": "Matemática e suas Tecnologias",
+      "competencias": [
+        {
+          "number": 1,
+          "description": "Construir significados para os números.",
+          "habilidades": [
+            { "number": 1, "description": "Reconhecer, no contexto social, diferentes significados dos números." }
+          ]
+        }
+      ]
+    }
+  ]
+}

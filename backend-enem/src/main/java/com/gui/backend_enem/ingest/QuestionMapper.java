@@ -1,11 +1,11 @@
 package com.gui.backend_enem.ingest;
 
 import com.gui.backend_enem.domain.Alternative;
-import com.gui.backend_enem.domain.Discipline;
+import com.gui.backend_enem.domain.Area;
 import com.gui.backend_enem.domain.Language;
 import com.gui.backend_enem.domain.Question;
 import com.gui.backend_enem.domain.QuestionFile;
-import com.gui.backend_enem.repository.DisciplineRepository;
+import com.gui.backend_enem.repository.AreaRepository;
 import com.gui.backend_enem.repository.LanguageRepository;
 import java.time.Instant;
 import java.util.List;
@@ -15,11 +15,11 @@ import org.springframework.stereotype.Component;
 @Component
 public class QuestionMapper {
 
-  private final DisciplineRepository disciplines;
+  private final AreaRepository areas;
   private final LanguageRepository languages;
 
-  public QuestionMapper(DisciplineRepository disciplines, LanguageRepository languages) {
-    this.disciplines = disciplines;
+  public QuestionMapper(AreaRepository areas, LanguageRepository languages) {
+    this.areas = areas;
     this.languages = languages;
   }
 
@@ -37,7 +37,7 @@ public class QuestionMapper {
     target.setContext(dto.context());
     target.setAlternativesIntroduction(dto.alternativesIntroduction());
     target.setCorrectAlternative(dto.correctAlternative());
-    target.setDiscipline(resolveDiscipline(dto.discipline()));
+    target.setArea(resolveArea(dto.discipline()));
     target.setLanguage(resolveLanguage(dto.language()));
 
     target.clearAlternatives();
@@ -65,12 +65,12 @@ public class QuestionMapper {
     return target;
   }
 
-  private Discipline resolveDiscipline(String value) {
+  private Area resolveArea(String value) {
     if (value == null) {
       return null;
     }
-    return disciplines.findByValue(value)
-        .orElseGet(() -> disciplines.save(new Discipline(value, value)));
+    return areas.findByValue(value)
+        .orElseGet(() -> areas.save(new Area(value, value)));
   }
 
   private Language resolveLanguage(String value) {

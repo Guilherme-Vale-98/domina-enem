@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.gui.backend_enem.TestcontainersConfiguration;
 import com.gui.backend_enem.domain.Alternative;
-import com.gui.backend_enem.domain.Discipline;
+import com.gui.backend_enem.domain.Area;
 import com.gui.backend_enem.domain.Language;
 import com.gui.backend_enem.domain.Question;
 import com.gui.backend_enem.domain.QuestionFile;
@@ -21,13 +21,13 @@ import org.springframework.context.annotation.Import;
 @Import(TestcontainersConfiguration.class)
 class QuestionRepositoryTest {
 
-  @Autowired DisciplineRepository disciplines;
+  @Autowired AreaRepository areas;
   @Autowired LanguageRepository languages;
   @Autowired QuestionRepository questions;
 
   @Test
   void savesQuestionWithChildrenAndFindsByNaturalKey() {
-    Discipline math = disciplines.save(new Discipline("matematica", "Matemática"));
+    Area math = areas.save(new Area("matematica", "Matemática"));
     Question q = newQuestion((short) 2023, (short) 6, null, math);
     Alternative a = new Alternative();
     a.setLetter("A"); a.setText("opt"); a.setCorrect(true);
@@ -54,14 +54,14 @@ class QuestionRepositoryTest {
     assertThat(questions.findByYearAndQuestionIndexAndLanguage((short) 2023, (short) 1, es)).isPresent();
   }
 
-  private Question newQuestion(short year, short index, Language lang, Discipline disc) {
+  private Question newQuestion(short year, short index, Language lang, Area area) {
     Question q = new Question();
     q.setPublicId(UUID.randomUUID());
     q.setYear(year);
     q.setQuestionIndex(index);
     q.setTitle("Questão " + index);
     q.setLanguage(lang);
-    q.setDiscipline(disc);
+    q.setArea(area);
     q.setCorrectAlternative("A");
     q.setCreatedAt(Instant.now());
     q.setUpdatedAt(Instant.now());

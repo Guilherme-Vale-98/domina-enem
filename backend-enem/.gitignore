@@ -34,3 +34,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Mirrored enem.dev images - reproducible via scripts/mirror-media.mjs, served from object storage ###
+data/media/

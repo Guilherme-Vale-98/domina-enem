@@ -1,0 +1,11 @@
+{
+  "source": "test fixture",
+  "questions": [
+    {
+      "title": "Questão 4", "index": 4, "discipline": "matematica", "language": null,
+      "year": 2099, "context": "ctx-4", "files": [],
+      "correctAlternative": "D", "annulled": false, "annulmentReason": null,
+      "alternativesIntroduction": null, "alternatives": []
+    }
+  ]
+}

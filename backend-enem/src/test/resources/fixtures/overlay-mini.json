@@ -1,0 +1,45 @@
+{
+  "source": "test fixture",
+  "questions": [
+    {
+      "title": "Questão 34 - ENEM 2023",
+      "index": 34,
+      "discipline": "linguagens",
+      "language": null,
+      "year": 2023,
+      "context": "**Texto I**\n\n![](/media/2023/questions/34/gira.png)\n\nUm texto de teste.",
+      "files": ["/media/2023/questions/34/gira.png"],
+      "correctAlternative": "C",
+      "annulled": false,
+      "annulmentReason": null,
+      "alternativesIntroduction": "A dança exprime uma",
+      "alternatives": [
+        { "letter": "A", "text": "alternativa a", "file": null, "isCorrect": false },
+        { "letter": "B", "text": "alternativa b", "file": null, "isCorrect": false },
+        { "letter": "C", "text": "alternativa c", "file": null, "isCorrect": true },
+        { "letter": "D", "text": "alternativa d", "file": null, "isCorrect": false },
+        { "letter": "E", "text": "alternativa e", "file": null, "isCorrect": false }
+      ]
+    },
+    {
+      "title": "Questão 101 - ENEM 2009",
+      "index": 101,
+      "discipline": "linguagens",
+      "language": null,
+      "year": 2009,
+      "context": "![](/media/2009/questions/101/quadrinho.png)\n\nUm quadrinho de teste.",
+      "files": ["/media/2009/questions/101/quadrinho.png"],
+      "correctAlternative": null,
+      "annulled": true,
+      "annulmentReason": "PROVISÓRIO: duas alternativas em conformidade com a norma-padrão.",
+      "alternativesIntroduction": "A norma padrão é obedecida por meio",
+      "alternatives": [
+        { "letter": "A", "text": "alternativa a", "file": null, "isCorrect": false },
+        { "letter": "B", "text": "alternativa b", "file": null, "isCorrect": false },
+        { "letter": "C", "text": "alternativa c", "file": null, "isCorrect": false },
+        { "letter": "D", "text": "alternativa d", "file": null, "isCorrect": false },
+        { "letter": "E", "text": "alternativa e", "file": null, "isCorrect": false }
+      ]
+    }
+  ]
+}

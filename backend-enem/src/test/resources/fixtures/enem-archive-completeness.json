@@ -1,0 +1,22 @@
+{
+  "year": 2099,
+  "fetchedAt": "2026-06-29T00:00:00Z",
+  "exam": { "title": "ENEM 2099", "disciplines": [], "languages": [] },
+  "questions": [
+    {
+      "title": "Questão 1", "index": 1, "discipline": "matematica", "language": null,
+      "year": 2099, "context": "ctx-1", "files": [],
+      "correctAlternative": "A", "alternativesIntroduction": null, "alternatives": []
+    },
+    {
+      "title": "Questão 2", "index": 2, "discipline": "matematica", "language": null,
+      "year": 2099, "context": "ctx-2", "files": [],
+      "correctAlternative": "B", "alternativesIntroduction": null, "alternatives": []
+    },
+    {
+      "title": "Questão 3", "index": 3, "discipline": "matematica", "language": null,
+      "year": 2099, "context": "ctx-3", "files": [],
+      "correctAlternative": "C", "alternativesIntroduction": null, "alternatives": []
+    }
+  ]
+}

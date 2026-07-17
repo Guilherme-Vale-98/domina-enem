@@ -22,7 +22,7 @@ class SchemaMigrationTest {
         "select table_name from information_schema.tables where table_schema = 'public'",
         String.class);
     assertThat(tables).contains(
-        "discipline", "language", "question", "alternative", "question_file");
+        "area", "language", "question", "alternative", "question_file");
   }
 
   @Test
@@ -32,5 +32,27 @@ class SchemaMigrationTest {
         "select count(*) from pg_constraint where conname = 'uq_question_natural'",
         Integer.class);
     assertThat(count).isEqualTo(1);
+  }
+
+  @Test
+  void renamesDisciplineToAreaAndIndexesForeignKeys() {
+    var jdbc = new JdbcTemplate(dataSource);
+    Integer area = jdbc.queryForObject(
+        "select count(*) from information_schema.tables where table_name = 'area'", Integer.class);
+    assertThat(area).isEqualTo(1);
+
+    Integer discipline = jdbc.queryForObject(
+        "select count(*) from information_schema.tables where table_name = 'discipline'", Integer.class);
+    assertThat(discipline).isZero();
+
+    Integer areaColumn = jdbc.queryForObject(
+        "select count(*) from information_schema.columns "
+            + "where table_name = 'question' and column_name = 'area_id'", Integer.class);
+    assertThat(areaColumn).isEqualTo(1);
+
+    Integer childIndexes = jdbc.queryForObject(
+        "select count(*) from pg_indexes where indexname in "
+            + "('idx_alternative_question', 'idx_question_file_question')", Integer.class);
+    assertThat(childIndexes).isEqualTo(2);
   }
 }

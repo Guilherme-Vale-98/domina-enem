@@ -43,6 +43,14 @@ public class SnapshotStore {
     }
   }
 
+  public OverlayFile readOverlay(Path file) {
+    try {
+      return mapper.readValue(file.toFile(), OverlayFile.class);
+    } catch (JacksonException e) {
+      throw new UncheckedIOException("Failed reading overlay " + file, new IOException(e));
+    }
+  }
+
   public List<Snapshot> readAll(Path dir) {
     if (!Files.isDirectory(dir)) {
       return List.of();

@@ -1,0 +1,23 @@
+{
+  "source": "test fixture",
+  "questions": [
+    {
+      "title": "Questão 55 - ENEM 2017",
+      "index": 55,
+      "discipline": "matematica",
+      "language": null,
+      "year": 2017,
+      "context": "Um texto de teste sem chave annulled.",
+      "files": [],
+      "correctAlternative": "B",
+      "alternativesIntroduction": "A resposta correta é",
+      "alternatives": [
+        { "letter": "A", "text": "alternativa a", "file": null, "isCorrect": false },
+        { "letter": "B", "text": "alternativa b", "file": null, "isCorrect": true },
+        { "letter": "C", "text": "alternativa c", "file": null, "isCorrect": false },
+        { "letter": "D", "text": "alternativa d", "file": null, "isCorrect": false },
+        { "letter": "E", "text": "alternativa e", "file": null, "isCorrect": false }
+      ]
+    }
+  ]
+}

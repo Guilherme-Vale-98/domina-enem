@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.gui.backend_enem.TestcontainersConfiguration;
 import com.gui.backend_enem.domain.Question;
-import com.gui.backend_enem.repository.DisciplineRepository;
+import com.gui.backend_enem.repository.AreaRepository;
 import com.gui.backend_enem.repository.LanguageRepository;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -19,7 +19,7 @@ import org.springframework.context.annotation.Import;
 class QuestionMapperTest {
 
   @Autowired QuestionMapper mapper;
-  @Autowired DisciplineRepository disciplines;
+  @Autowired AreaRepository areas;
   @Autowired LanguageRepository languages;
 
   @Test
@@ -36,11 +36,11 @@ class QuestionMapperTest {
     assertThat(q.getCorrectAlternative()).isEqualTo("C");
     assertThat(q.getContext()).isNull();
     assertThat(q.getPublicId()).isNotNull();
-    assertThat(q.getDiscipline().getValue()).isEqualTo("linguagens");
+    assertThat(q.getArea().getValue()).isEqualTo("linguagens");
     assertThat(q.getLanguage().getValue()).isEqualTo("ingles");
     assertThat(q.getAlternatives()).hasSize(2);
     assertThat(q.getFiles()).hasSize(2);
-    assertThat(disciplines.findByValue("linguagens")).isPresent();
+    assertThat(areas.findByValue("linguagens")).isPresent();
     assertThat(languages.findByValue("ingles")).isPresent();
   }
 
@@ -61,6 +61,6 @@ class QuestionMapperTest {
     assertThat(q.getFiles()).isEmpty();
     assertThat(q.getCorrectAlternative()).isEqualTo("B");
     assertThat(q.getPublicId()).isEqualTo(firstPublicId); // preserved
-    assertThat(disciplines.findAll()).hasSize(1); // not duplicated
+    assertThat(areas.findAll()).hasSize(1); // not duplicated
   }
 }
