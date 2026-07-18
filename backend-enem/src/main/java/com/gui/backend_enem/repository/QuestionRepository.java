@@ -11,4 +11,6 @@ public interface QuestionRepository extends JpaRepository<Question, Long> {
   java.util.List<Question> findByYear(short year);
 
   java.util.List<Question> findByYearAndQuestionIndex(short year, short questionIndex);
+
+  Optional<Question> findByPublicId(java.util.UUID publicId);
 }

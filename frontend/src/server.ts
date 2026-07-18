@@ -26,6 +26,36 @@ const angularApp = new AngularNodeAppEngine();
  * ```
  */
 
+const apiUrl = process.env['API_URL'] ?? 'http://localhost:8080';
+
+function proxyTo(stripPrefix: string) {
+  return async (req: express.Request, res: express.Response) => {
+    const targetPath = stripPrefix
+      ? req.originalUrl.slice(stripPrefix.length)
+      : req.originalUrl;
+    try {
+      const upstream = await fetch(`${apiUrl}${targetPath}`, {
+        headers: { accept: req.get('accept') ?? '*/*' },
+      });
+      res.status(upstream.status);
+      for (const header of ['content-type', 'cache-control']) {
+        const value = upstream.headers.get(header);
+        if (value) {
+          res.setHeader(header, value);
+        }
+      }
+      res.send(Buffer.from(await upstream.arrayBuffer()));
+    } catch {
+      res
+        .status(502)
+        .json({ title: 'Bad Gateway', status: 502, detail: 'backend unreachable' });
+    }
+  };
+}
+
+app.use('/bff', proxyTo('/bff'));
+app.use('/media', proxyTo(''));
+
 /**
  * Serve static files from /browser
  */

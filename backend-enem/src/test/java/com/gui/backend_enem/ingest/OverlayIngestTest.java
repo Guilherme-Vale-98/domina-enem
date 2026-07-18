@@ -83,8 +83,11 @@ class OverlayIngestTest {
   void realOverlayFileParsesAndIngestsAllQuestions() {
     var overlay = store.readOverlay(REAL_OVERLAY);
 
-    assertThat(overlay.questions()).hasSize(11);
+    assertThat(overlay.questions()).hasSize(21);
     assertThat(overlay.questions()).filteredOn(OverlayQuestion::annulled).hasSize(1);
+    assertThat(overlay.questions())
+        .filteredOn(q -> "ingles".equals(q.language()) || "espanhol".equals(q.language()))
+        .hasSize(10);
     var annulled = overlay.questions().stream()
         .filter(OverlayQuestion::annulled)
         .findFirst()
